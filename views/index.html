@@ -8,11 +8,11 @@
         <script src="https://cdn.tailwindcss.com"></script>
     </head>
     <body>
-        <div class="flex flex-col gap-20 align-center items-center">
-            <h1 class="text-2xl">Pokemon Cards</h1>
-            <div class="grid grid-cols-4 align-center gap-5">
-                <article class="card w-48 gb-base-100 shadow-lg border-2 border-gray-500">
-                    <div class="card-body p-4">
+        <div class="flex flex-col gap-14 sm:gap-20 items-center px-4 py-8 sm:px-8">
+            <h1 class="text-2xl sm:text-3xl">Pokemon Cards</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start justify-items-center w-full max-w-6xl">
+                <article class="card w-full max-w-xs bg-base-100 shadow-lg border-2 border-gray-500">
+                    <div class="card-body p-4 sm:p-5">
                         <img
                             class="self-center"
                             alt="{{.Name}}"
@@ -20,8 +20,8 @@
                             src="{{.Sprites.Other.Showdown.FrontDefault}}"
                          />
                         <h2 class="card-title self-center">{{.Name}}</h2>
-                        <div class="divider mx-[-18px] my-0 border-color-gray-400"></div>
-                        <ul>
+                        <div class="divider mx-[-18px] my-0 border-gray-400"></div>
+                        <ul class="space-y-1">
                             {{range .Types}}
                             <li><strong>Type:</strong> {{.TypeDetail.Name}}</li>
                             {{end}}
@@ -30,9 +30,9 @@
                         </ul>
                     </div>
                 </article>
-                <div class="card w-48 gb-base-100 shadow-xl border-2 border-gray-500">
-                    <form class="card-body justify-center p-4">
-                        <h2 class="card-title self-center">Add more</h2>
+                <div class="card w-full max-w-xs bg-base-100 shadow-xl border-2 border-gray-500">
+                    <form class="card-body justify-center p-4 sm:p-5 gap-3">
+                        <h2 class="card-title self-center text-lg">Add more</h2>
                         <input
                             type="text"
                             name="pokemon"
