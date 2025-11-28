@@ -1,17 +1,15 @@
 <!doctype html>
 <html lang="en" data-theme="light">
     <head>
-        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
-
-        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
-
         <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+        <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" integrity="sha384-/TgkGk7p307TH7EXJDuUlgG3Ce1UVolAOFopFekQkkXihi5u/6OCvVKyz1W+idaz" crossorigin="anonymous"></script>
     </head>
     <body class="bg-base-200 text-slate-800">
         <div class="flex flex-col gap-14 sm:gap-20 items-center px-4 py-8 sm:px-8">
             <h1 class="text-2xl sm:text-3xl font-bold text-primary">Pokemon Cards</h1>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 items-start justify-items-center w-full max-w-6xl">
-                <article class="card w-full max-w-xs bg-base-100 shadow-xl border border-gray-300">
+                <article class="card w-full max-w-xs bg-base-100 shadow-xl border border-gray-300 transition-transform transition-shadow duration-200 hover:-translate-y-1 hover:shadow-2xl hover:border-primary/60">
                     <div class="card-body p-4 sm:p-5 space-y-2">
                         <img
                             class="self-center"
@@ -30,7 +28,7 @@
                         </ul>
                     </div>
                 </article>
-                <div class="card w-full max-w-xl bg-base-100 shadow-xl border border-gray-300 sm:col-span-2 lg:col-span-1"
+                <div class="card w-full max-w-xl bg-base-100 shadow-xl border border-gray-300 transition-transform transition-shadow duration-200 hover:-translate-y-1 hover:shadow-2xl hover:border-primary/60 sm:col-span-2 lg:col-span-1"
                     id="targetDiv">
                     <form
                         hx-post="/poke"
@@ -44,7 +42,7 @@
                             placeholder="Type here"
                             class="input input-sm input-bordered w-full max-w-xs"
                         />
-                        <button type="submit" class="btn btn-sm btn-primary">Add</button>
+                        <button type="submit" class="btn btn-primary w-full rounded-md font-semibold">Add</button>
                     </form>
                 </div>
             </div>

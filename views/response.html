@@ -1,4 +1,4 @@
-<article class="card w-full max-w-xs bg-base-100 shadow-xl border border-gray-300">
+<article class="card w-full max-w-xs bg-base-100 shadow-xl border border-gray-300 transition-transform transition-shadow duration-200 hover:-translate-y-1 hover:shadow-2xl hover:border-primary/60">
     <div class="card-body p-4 sm:p-5 space-y-2">
         <img
             class="self-center"
@@ -17,7 +17,7 @@
         </ul>
     </div>
 </article>
-<div class="card w-full max-w-xl bg-base-100 shadow-xl border border-gray-300 sm:col-span-2 lg:col-span-1"
+<div class="card w-full max-w-xl bg-base-100 shadow-xl border border-gray-300 transition-transform transition-shadow duration-200 hover:-translate-y-1 hover:shadow-2xl hover:border-primary/60 sm:col-span-2 lg:col-span-1"
     id="targetDiv">
     <form
         hx-post="/poke"
@@ -31,6 +31,6 @@
             placeholder="Type here"
             class="input input-sm input-bordered w-full max-w-xs"
         />
-        <button type="submit" class="btn btn-sm btn-primary">Add</button>
+        <button type="submit" class="btn btn-primary w-full rounded-md font-semibold">Add</button>
     </form>
 </div>
