@@ -15,10 +15,10 @@ type Sprites struct {
 }
 
 type OtherSprites struct {
-	ShowDown ShowDown `json:"showdown"`
+	Showdown Showdown `json:"showdown"`
 }
 
-type ShowDown struct {
+type Showdown struct {
 	FrontDefault string `json:"front_default"`
 }
 

@@ -3,7 +3,6 @@ package main
 import (
 	"embed"
 	"encoding/json"
-	"fmt"
 	"html/template"
 	"net/http"
 )
@@ -20,20 +19,30 @@ func main() {
 
 		resp, err := http.Get("https://pokeapi.co/api/v2/pokemon/pichu")
 
+		if err != nil {
+			http.Error(w, "Unable to get the pokemon data", http.StatusInternalServerError)
+			return
+		}
+
+		if resp.StatusCode != http.StatusOK {
+			http.Error(w, "Unable to get the pokemon data", http.StatusInternalServerError)
+			return
+		}
+
+		defer resp.Body.Close()
+
 		data := Pokemon{}
 
 		if err := json.NewDecoder(resp.Body).Decode(&data); err != nil {
 			http.Error(w, "Unable to decode the pokemon data", http.StatusInternalServerError)
+			return
 		}
 
-		if err != nil {
-			http.Error(w, "Unable to get the pokemon data", http.StatusInternalServerError)
-		}
-
-		fmt.Println(data)
+		// fmt.Println(data)
 
 		if err := t.ExecuteTemplate(w, "index.html", data); err != nil {
 			http.Error(w, "Something went wrong", http.StatusInternalServerError)
+			return
 		}
 	})
 
@@ -42,5 +51,7 @@ func main() {
 		Handler: router,
 	}
 
-	server.ListenAndServe()
+	if err := server.ListenAndServe(); err != nil {
+		panic(err)
+	}
 }
